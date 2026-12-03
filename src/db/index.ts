@@ -5,9 +5,9 @@
 // on the same connection before any repository calls are made.
 
 import { drizzle } from 'drizzle-orm/expo-sqlite';
-import { openDatabaseSync } from 'expo-sqlite';
+import { expoDb } from './connection';
 import * as schema from './schema';
 
-export const expoDb = openDatabaseSync('pbos.db');
+export { expoDb };
 export const db = drizzle(expoDb, { schema });
 export { schema };
